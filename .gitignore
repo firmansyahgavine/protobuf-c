@@ -31,6 +31,7 @@ TAGS
 protobuf-c/libprotobuf-c.pc
 protoc-gen-c/protoc-c
 protoc-gen-c/protoc-gen-c
+t/buffer-simple/buffer-simple
 t/generated-code/test-generated-code
 t/generated-code2/cxx-generate-packed-data
 t/generated-code2/test-full-cxx-output.inc

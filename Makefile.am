@@ -146,12 +146,14 @@ else
 LOG_COMPILER = $(VALGRIND)
 
 check_PROGRAMS += \
+	t/buffer-simple/buffer-simple \
 	t/generated-code/test-generated-code \
 	t/generated-code2/test-generated-code2 \
 	t/generated-code3/test-generated-code3 \
 	t/version/version
 
 TESTS += \
+	t/buffer-simple/buffer-simple \
 	t/generated-code/test-generated-code \
 	t/generated-code2/test-generated-code2 \
 	t/generated-code3/test-generated-code3 \
@@ -219,6 +221,11 @@ BUILT_SOURCES += \
 	t/test-full.pb.cc t/test-full.pb.h \
 	t/test-proto3.pb-c.c t/test-proto3.pb-c.h \
 	t/generated-code2/test-full-cxx-output.inc
+
+t_buffer_simple_buffer_simple_SOURCES = \
+	t/buffer-simple/buffer-simple.c
+t_buffer_simple_buffer_simple_LDADD = \
+	protobuf-c/libprotobuf-c.la
 
 t_version_version_SOURCES = \
 	t/version/version.c

@@ -261,6 +261,9 @@ if(BUILD_PROTOC)
                     t/issue251/issue251.pb-c.h)
     target_link_libraries(test-issue251 protobuf-c)
 
+    add_executable(test-buffer-simple ${TEST_DIR}/buffer-simple/buffer-simple.c)
+    target_link_libraries(test-buffer-simple protobuf-c)
+
     add_executable(test-version ${TEST_DIR}/version/version.c)
     target_link_libraries(test-version protobuf-c)
 
@@ -339,6 +342,7 @@ if(BUILD_TESTS)
   enable_testing()
 
   set(CTEST_TEST_TIMEOUT 5)
+  add_test(test-buffer-simple test-buffer-simple)
   add_test(test-generated-code test-generated-code)
   add_test(test-generated-code2 test-generated-code2)
   add_test(test-generated-code3 test-generated-code3)
@@ -348,7 +352,7 @@ if(BUILD_TESTS)
 
   if(WIN32)
     set_tests_properties(
-      test-generated-code test-generated-code2 test-generated-code3
+      test-buffer-simple test-generated-code test-generated-code2 test-generated-code3
       test-issue220 test-issue251 test-version
       PROPERTIES
         ENVIRONMENT
